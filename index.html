@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1c2d">
+  <meta name="description" content="An interactive educational studio for exploring human joints and movement.">
+  <title>MotionLab · Interactive Human Anatomy Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 25 17 10l7 13 8-10" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="25" r="3" fill="currentColor"/><circle cx="17" cy="10" r="3" fill="currentColor"/><circle cx="24" cy="23" r="3" fill="currentColor"/><circle cx="32" cy="13" r="3" fill="currentColor"/></svg></span>
+      <span><strong>MotionLab</strong><small>Human Anatomy Studio</small></span>
+    </div>
+    <nav class="topnav" aria-label="Workspace">
+      <button id="explorer-tab" class="toplink active" aria-current="page"><span data-icon="layers"></span> Joint explorer</button>
+      <button id="quiz-tab" class="toplink"><span data-icon="quiz"></span> Knowledge check</button>
+    </nav>
+    <button id="guide-button" class="guide-button" aria-label="Study guide"><span data-icon="help"></span><span>Study guide</span></button>
+  </header>
+  <div class="app-layout" id="layout">
+    <aside class="sidebar" aria-label="Body atlas navigation">
+      <div class="side-heading"><span class="eyebrow">ATLAS NAVIGATION</span><h2>Body map</h2></div>
+      <div class="map-box">
+        <div id="map-canvas" class="map-canvas" aria-label="Interactive skeletal body map"></div>
+        <div id="map-points" class="map-points"></div>
+        <span class="map-caption">Anterior view</span>
+      </div>
+      <div class="list-heading"><span class="eyebrow">JOINT LIBRARY</span><span class="count">06</span></div>
+      <div id="joint-list" class="joint-list"></div>
+      <div class="side-footer"><span class="status-dot"></span> Educational atlas</div>
+    </aside>
+    <main class="main" id="main-content">
+      <div id="explorer">
+        <div class="page-heading">
+          <div><div class="breadcrumb"><span>Atlas</span><span class="crumb-sep">/</span><span id="region">Upper limb</span></div>
+          <h1 id="joint-title">Shoulder joint</h1><p id="joint-subtitle">Glenohumeral joint</p></div>
+          <span class="joint-index" id="joint-index">01 <span>/ 06</span></span>
+        </div>
+        <section class="viewer" aria-label="Interactive 3D anatomy viewer">
+          <div id="scene" class="scene"></div>
+          <div class="viewer-top">
+            <span class="live-badge"><span class="status-dot"></span> 3D VIEWER</span>
+            <div class="viewer-actions">
+              <button id="front-view" title="Anterior view" aria-label="Anterior view"><span data-icon="front"></span></button>
+              <button id="side-view" title="Lateral view" aria-label="Lateral view"><span data-icon="side"></span></button>
+              <button id="reset-view" title="Reset camera" aria-label="Reset camera"><span data-icon="reset"></span></button>
+            </div>
+          </div>
+          <div id="viewer-status" class="viewer-status">Loading anatomical model…</div>
+      <div class="viewer-bottom">
+            <div class="axis-widget" aria-label="Anatomical orientation axes">
+              <svg id="axes" viewBox="0 0 64 60" aria-hidden="true"></svg>
+            </div>
+            <span class="drag-hint"><span data-icon="mouse"></span> Drag to rotate <b>·</b> Scroll to zoom</span>
+          </div>
+        </section>
+        <section class="motion-panel" aria-labelledby="motion-heading">
+          <div class="motion-heading"><div class="motion-icon" data-icon="activity"></div><div><div class="eyebrow light-label">MOVEMENT LAB</div><h2 id="motion-heading">Motion simulator</h2></div></div>
+          <div class="motion-controls">
+            <label for="motion-select">Movement</label><select id="motion-select"></select>
+          </div>
+          <div class="slider-head"><label for="angle">Joint angle</label><output id="angle-value" for="angle">20°</output></div>
+          <div class="slider-row"><input type="range" id="angle" min="0" max="120" value="20" step="1"><button id="play" class="play-button"><span data-icon="play"></span><span>Play</span></button></div>
+          <div class="motion-note"><span id="plane-label">Sagittal plane</span><span class="note-divider"></span><span id="direction-label">Arm moves forward</span></div>
+        </section>
+        <p class="model-note"><span data-icon="info"></span> Educational motion uses a simplified fixed pivot. Angles are illustrative, not clinical measurements.</p>
+      </div>
+      <section id="quiz" hidden></section>
+    </main>
+    <aside class="profile" id="profile" aria-label="Selected joint information">
+      <div class="profile-kicker"><span class="eyebrow">ANATOMY NOTES</span><span data-icon="book"></span></div>
+      <div id="profile-content"></div>
+      <section class="sources"><h3>References</h3><div id="source-list"></div></section>
+    </aside>
+  </div>
+  <dialog id="guide-dialog">
+    <div class="dialog-head"><div><span class="eyebrow light-label">STUDY GUIDE</span><h2>Using MotionLab</h2></div><button id="close-guide" aria-label="Close study guide"><span data-icon="close"></span></button></div>
+    <ol class="guide-steps">
+      <li>Select a joint on the body map or in the joint library.</li>
+      <li>Drag the 3D model to rotate it. Scroll or pinch to zoom. Use the view buttons to reset your orientation.</li>
+      <li>Choose a movement, adjust the angle, or press Play to animate it.</li>
+      <li>Read the anatomy notes and follow the references for more detail.</li>
+      <li>Open Knowledge check to answer the questions and review your score.</li>
+    </ol>
+    <p class="guide-disclaimer">This studio is for anatomy education only. It does not provide diagnosis or treatment. The model omits soft tissues and uses fixed pivots for demonstration.</p>
+  </dialog>
+</body>
+</html>
